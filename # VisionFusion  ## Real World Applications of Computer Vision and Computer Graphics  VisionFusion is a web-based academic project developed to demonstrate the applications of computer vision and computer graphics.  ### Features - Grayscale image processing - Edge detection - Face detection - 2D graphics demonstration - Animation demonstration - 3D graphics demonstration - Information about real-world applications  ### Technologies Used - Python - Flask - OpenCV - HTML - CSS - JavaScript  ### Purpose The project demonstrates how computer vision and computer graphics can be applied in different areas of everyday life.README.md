@@ -1,4 +1,4 @@
-# VisionFusion
+README.md
 
 ## Real World Applications of Computer Vision and Computer Graphics
 
