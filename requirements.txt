@@ -1,4 +1,4 @@
 Flask
 numpy
-opencast-python-headless
+opencv-python-headless
 gunicorn
