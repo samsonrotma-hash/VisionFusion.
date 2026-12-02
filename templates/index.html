@@ -1,1 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VisionFusion | Computer Vision & Computer Graphics</title>
+
+ <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <span>VF</span> VisionFusion
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#vision">Computer Vision</a>
+            <a href="#graphics">Graphics</a>
+            <a href="#applications">Applications</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#vision" class="nav-button">Explore</a>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="small-title">COMPUTER SCIENCE PROJECT</p>
+
+            <h1>
+                Real World Applications of
+                <span>Computer Vision</span>
+                and Computer Graphics
+            </h1>
+
+            <p class="hero-text">
+                Explore how computers understand images, create digital
+                graphics, and transform the way technology is used in
+                healthcare, security, transportation, agriculture,
+                entertainment, and other areas.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#vision" class="primary-button">
+                    Explore Computer Vision
+                </a>
+
+                <a href="#graphics" class="secondary-button">
+                    Explore Graphics
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="scan-circle">
+                <div class="eye">◉</div>
+            </div>
+
+            <div class="floating-card card-one">
+                IMAGE PROCESSING
+            </div>
+
+            <div class="floating-card card-two">
+                3D GRAPHICS
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Introduction -->
+    <section class="intro">
+
+        <p class="section-label">EXPLORE THE TECHNOLOGY</p>
+
+        <h2>
+            Where Vision Meets Graphics
+        </h2>
+
+        <p>
+            VisionFusion is an interactive educational platform designed
+            to demonstrate the concepts and real world applications of
+            Computer Vision and Computer Graphics.
+        </p>
+
+    </section>
+
+
+    <!-- Features -->
+    <section class="features">
+
+        <div class="feature-card">
+
+            <div class="icon">◉</div>
+
+            <h3>Computer Vision</h3>
+
+            <p>
+                Explore how computers process and understand digital
+                images using selected image processing techniques.
+            </p>
+
+            <a href="#vision">Explore →</a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="icon">◇</div>
+
+            <h3>Computer Graphics</h3>
+
+            <p>
+                Discover two dimensional graphics, animations and
+                interactive three dimensional objects.
+            </p>
+
+            <a href="#graphics">Explore →</a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="icon">⌁</div>
+
+            <h3>Interactive Learning</h3>
+
+            <p>
+                Learn through practical demonstrations instead of
+                relying only on theoretical explanations.
+            </p>
+
+            <a href="#applications">Learn More →</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Computer Vision -->
+    <section id="vision" class="dark-section">
+
+        <div class="section-heading">
+
+            <p class="section-label">01 / COMPUTER VISION</p>
+
+            <h2>
+                Give Images a
+                <span>New Perspective.</span>
+            </h2>
+            <p>
+                Computer Vision enables computers to process and analyse
+                digital images. This section will provide practical
+                demonstrations of selected computer vision techniques.
+            </p>
+
+        </div>
+
+        <div class="vision-box">
+
+            <div class="upload-area">
+
+    <div class="upload-icon">↑</div>
+
+    <h3>Image Processing</h3>
+
+    <p>
+        Upload an image to explore image processing
+        demonstrations.
+    </p>
+
+    <label for="imageInput" class="upload-button">
+        Choose Image
+    </label>
+
+    <input
+        type="file"
+        id="imageInput"
+        accept="image/jpeg, image/png, image/webp"
+        hidden
+    >
+
+    <p id="fileName">No image selected</p>
+
+    <img
+        id="imagePreview"
+        alt="Selected Image"
+        style="display: none; max-width: 100%; max-height: 250px; margin-top: 20px; border-radius: 10px;"
+    >
+
+    <div class="processing-buttons">
+
+        <button type="button" onclick="processImage('grayscale')">
+            Grayscale
+        </button>
+
+        <button type="button" onclick="processImage('edges')">
+            Edge Detection
+        </button>
+
+        <button type="button" onclick="processImage('face')">
+            Face Detection
+        </button>
+
+    </div>
+
+    <div class="result-container">
+
+        <p id="processingStatus"></p>
+
+        <img
+            id="processedImage"
+            alt="Processed Image"
+            style="display: none; max-width: 100%; max-height: 300px; margin-top: 20px; border-radius: 10px;"
+        >
+
+    </div>
+
+
+                 
+
+               
+
+    </section>
+
+
+    <!-- Graphics -->
+    <section id="graphics" class="graphics-section">
+
+
+    <div class="section-heading center">
+
+        <p class="section-label">02 / COMPUTER GRAPHICS</p>
+
+        <h2>
+            Create. Animate.
+            <span>Interact.</span>
+        </h2>
+
+        <p>
+            Explore the creation and manipulation of digital graphics
+            through interactive demonstrations.
+        </p>
+
+    </div>
+
+
+    <div class="graphics-grid">
+
+        <!-- 2D Graphics -->
+        <div class="graphics-card">
+
+            <div class="drawing-area">
+                <canvas id="drawingCanvas" width="300" height="200"></canvas>
+            </div>
+
+            <h3>2D Graphics</h3>
+
+            <p>
+                Create simple shapes using HTML5 Canvas.
+            </p>
+
+            <button type="button" onclick="draw2DGraphic()">
+                Draw Shape
+            </button>
+
+        </div>
+
+
+       <!-- Animation -->
+<div class="graphics-card">
+
+    <div class="animation-area">
+        <div id="animatedBall"></div>
+    </div>
+
+    <h3>Animation</h3>
+
+    <p>
+        Observe a simple object moving across the screen.
+    </p>
+
+    <button type="button" onclick="startAnimation()">
+        Start Animation
+    </button>
+
+</div>
+
+     <!-- 3D Graphics -->
+<div class="graphics-card">
+
+    <div class="three-d-area" id="threeDGraphic">
+
+        <div class="three-d-cube" id="threeDCube">
+
+            <div class="cube-face front">FRONT</div>
+            <div class="cube-face back">BACK</div>
+            <div class="cube-face right">RIGHT</div>
+            <div class="cube-face left">LEFT</div>
+            <div class="cube-face top">TOP</div>
+            <div class="cube-face bottom">BOTTOM</div>
+
+        </div>
+
+    </div>
+
+    <h3>3D Graphics</h3>
+
+    <p>
+        Explore a simple three dimensional graphic using CSS.
+    </p>
+
+    <button type="button" onclick="rotateCube()">
+        Rotate Object
+    </button>
+
+</div>
+
+
+    </div>
+
+</section>
+
+
+    <!-- Applications -->
+    <section id="applications" class="applications">
+
+        <div class="section-heading center">
+
+            <p class="section-label">03 / REAL WORLD APPLICATIONS</p>
+
+            <h2>
+                Technology in
+                <span>the Real World</span>
+            </h2>
+
+            <p>
+                Computer Vision and Computer Graphics are used in many
+                areas of modern society.
+            </p>
+
+        </div>
+
+
+        <div class="application-grid">
+
+            <div class="application-card">
+                <div class="app-icon">+</div>
+                <h3>Healthcare</h3>
+                <p>Medical image analysis and visualisation.</p>
+            </div>
+
+            <div class="application-card">
+                <div class="app-icon">🚗</div>
+                <h3>Transportation</h3>
+                <p>Vehicle detection and intelligent transport systems.</p>
+            </div>
+
+            <div class="application-card">
+                <div class="app-icon">🌱</div>
+                <h3>Agriculture</h3>
+                <p>Crop monitoring and agricultural analysis.</p>
+            </div>
+
+            <div class="application-card">
+                <div class="app-icon">🔒</div>
+                <h3>Security</h3>
+                <p>Face detection and object recognition.</p>
+            </div>
+
+            <div class="application-card">
+                <div class="app-icon">🏭</div>
+                <h3>Manufacturing</h3>
+                <p>Automated inspection and quality control.</p>
+            </div>
+
+            <div class="application-card">
+                <div class="app-icon">🎮</div>
+                <h3>Entertainment</h3>
+                <p>Animation, games and visual effects.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+    <section id="about" class="about">
+
+        <div>
+
+            <p class="section-label">ABOUT VISIONFUSION</p>
+
+            <h2>
+                Understanding Technology
+                Through Practical Demonstration
+            </h2>
+
+        </div>
+
+        <div>
+
+            <p>
+                VisionFusion is a web based demonstration system developed
+                as part of a Computer Science project. The system combines
+                educational information with interactive demonstrations
+                of selected Computer Vision and Computer Graphics concepts.
+            </p>
+
+            <p>
+                The project is intended to make these technologies easier
+                to understand by connecting theoretical concepts with
+                practical examples and real world applications.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-logo">
+            <span>VF</span> VisionFusion
+        </div>
+
+        <p>
+            Real World Applications of Computer Vision and Computer Graphics
+        </p>
+
+        <p class="copyright">
+            © 2026 VisionFusion. Academic Project.
+        </p>
+
+    </footer>
+    
+    
+
+
+<script>
+    // Display uploaded image immediately
+const imageInput = document.getElementById("imageInput");
+const imagePreview = document.getElementById("imagePreview");
+const processingStatus = document.getElementById("processingStatus");
+
+imageInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (file) {
+
+        const imageURL = URL.createObjectURL(file);
+
+        imagePreview.src = imageURL;
+        imagePreview.style.display = "block";
+
+        processingStatus.textContent =
+            "Image uploaded successfully. Choose an operation.";
+
+    }
+
+});
+
+async function processImage(operation) {
+
+    const imageInput = document.getElementById("imageInput");
+    const processedImage = document.getElementById("processedImage");
+    const processingStatus = document.getElementById("processingStatus");
+
+    if (!imageInput.files.length) {
+        processingStatus.textContent = "Please choose an image first.";
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("image", imageInput.files[0]);
+    formData.append("operation", operation);
+
+    processingStatus.textContent = "Processing image...";
+    processedImage.style.display = "none";
+
+    try {
+
+        const response = await fetch("/process", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+            processingStatus.textContent = data.error;
+            return;
+        }
+
+        processedImage.src = data.image;
+        processedImage.style.display = "block";
+
+        processingStatus.textContent =
+            "Image processed successfully.";
+
+    } catch (error) {
+
+        processingStatus.textContent =
+            "Could not connect to the VisionFusion server.";
+
+        console.error(error);
+    }
+
+}
+// 2D Graphics
+function draw2DGraphic() {
+
+    const canvas = document.getElementById("drawingCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Clear canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Background
+    ctx.fillStyle = "#f0f7ff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Draw rectangle
+    ctx.fillStyle = "#08c6d8";
+    ctx.fillRect(25, 35, 80, 70);
+
+    // Draw circle
+    ctx.beginPath();
+    ctx.arc(175, 70, 35, 0, Math.PI * 2);
+    ctx.fillStyle = "#172033";
+    ctx.fill();
+
+    // Draw triangle
+    ctx.beginPath();
+    ctx.moveTo(110, 170);
+    ctx.lineTo(160, 110);
+    ctx.lineTo(210, 170);
+    ctx.closePath();
+ctx.fillStyle = "#ff9800";
+ctx.fill();
+
+}  // CLOSES draw2DGraphic()
+
+// Animation
+let animationRunning = false;
+function startAnimation() {
+
+    const ball = document.getElementById("animatedBall");
+    const area = document.querySelector(".animation-area");
+
+    if (animationRunning) {
+        ball.getAnimations().forEach(animation => animation.cancel());
+    }
+
+    animationRunning = true;
+
+    const distance = area.clientWidth - ball.offsetWidth;
+
+    ball.animate(
+        [
+            { transform: "translateX(0px)" },
+            { transform: `translateX(${distance}px)` }
+        ],
+        {
+            duration: 2000,
+            iterations: Infinity,
+            direction: "alternate",
+            easing: "ease-in-out"
+        }
+    );
+}
+
+function rotateCube() {
+
+    const cube = document.getElementById("threeDCube");
+
+    if (!cube) {
+        console.error("3D Cube not found!");
+        return;
+    }
+
+    cube.classList.remove("rotating");
+
+    void cube.offsetWidth;
+
+    cube.classList.add("rotating");
+
+}
+</script>
+
+</body>
+</html>
+      
+
+
+   
+
+
 
