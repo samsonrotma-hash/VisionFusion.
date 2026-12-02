@@ -1,6 +1,4 @@
-
-
-## Real World Applications of Computer Vision and Computer Graphics
+# Real World Applications of Computer Vision and Computer Graphics
 
 VisionFusion is a web-based academic project developed to demonstrate the applications of computer vision and computer graphics.
 
